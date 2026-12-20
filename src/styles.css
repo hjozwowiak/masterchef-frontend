@@ -1,0 +1,891 @@
+/*
+  Same look as the other apps of the suite (light theme): page #f7f7fb, card #ffffff,
+  border #e8e8f0 / #d6d6e2, text #1d1b2e, muted #6e6b80. The accent (main) color comes from
+  theme.ts.
+
+  Written for old Android browsers (SM-T230: Chrome <= 81, stock Chromium 30/33 browser):
+  no CSS custom properties, no grid, no flexbox `gap`, no aspect-ratio, no sticky.
+  Spacing uses margins; autoprefixer adds -webkit- flexbox prefixes. Touch targets >= 44px.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #1d1b2e;
+  background: #f7f7fb;
+}
+
+a,
+button {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+/* Thin colored bar with the app name; the home icon sits in its corner. */
+.titlebar {
+  position: relative;
+  padding: 7px 56px 5px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.titlebar__icon {
+  position: absolute;
+  top: -6px;
+  left: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+}
+
+.content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 12px 80px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e8e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(29, 27, 46, 0.07);
+}
+
+.muted {
+  color: #6e6b80;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.status--ok {
+  color: #1a8f5c;
+}
+
+.status--unreachable,
+.error {
+  color: #d1434b;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  padding: 10px 18px;
+  margin: 0 0 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+
+.btn--block {
+  display: block;
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+}
+
+.btn--small {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 15px;
+}
+
+.btn--ghost {
+  border-width: 1px;
+  border-style: solid;
+}
+
+.btn.btn--danger-ghost {
+  margin-top: 8px;
+  background: #fff;
+  border-color: #e3b7ba;
+  color: #d1434b;
+}
+
+.linkbtn {
+  min-height: 40px;
+  padding: 8px 6px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.linkbtn--danger {
+  color: #d1434b;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Bottom tab bar; the editor hides it. */
+.content--notabs {
+  padding-bottom: 24px;
+}
+
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: #fff;
+  border-top: 1px solid #d6d6e2;
+}
+
+.tabs__item {
+  flex: 1;
+  min-height: 56px;
+  padding: 0 2px;
+  border: 0;
+  border-top: 3px solid transparent;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6e6b80;
+}
+
+/* Page heading with an action on the right */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  margin-bottom: 10px;
+}
+
+.toolbar__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.toolbar .btn {
+  margin: 0;
+}
+
+.cardlabel {
+  margin: 14px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6e6b80;
+}
+
+/* Search box with a clear button inside it */
+.search {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.search__input {
+  padding-right: 44px;
+  -webkit-appearance: none;
+}
+
+.search__clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  color: #6e6b80;
+}
+
+/* Category chips: one scrolling line on the list, wrapped in the editor */
+.chips {
+  margin: 0 -12px 12px;
+  padding: 0 12px;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chips--wrap {
+  margin: 0 0 6px;
+  padding: 0;
+  white-space: normal;
+  overflow: visible;
+}
+
+.chip {
+  display: inline-block;
+  min-height: 40px;
+  margin: 0 6px 6px 0;
+  padding: 8px 14px;
+  border: 1px solid #d6d6e2;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 15px;
+  color: #1d1b2e;
+}
+
+.chip__count {
+  margin-left: 4px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Recipe tiles: 2 columns on phones, 3 on tablets, 4 on wide screens */
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -6px;
+}
+
+.tiles__cell {
+  width: 50%;
+  padding: 0 6px 12px;
+}
+
+@media (min-width: 700px) {
+  .tiles__cell {
+    width: 33.333%;
+  }
+}
+
+@media (min-width: 1000px) {
+  .tiles__cell {
+    width: 25%;
+  }
+}
+
+.tile {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e8e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(29, 27, 46, 0.07);
+  color: #1d1b2e;
+  text-decoration: none;
+}
+
+/* 4:3 box without aspect-ratio (old browsers) */
+.tile__photo {
+  position: relative;
+  display: block;
+  padding-top: 75%;
+  background: #f0eff7;
+}
+
+.tile__photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tile__nophoto {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  margin-top: -20px;
+  font-size: 32px;
+  line-height: 40px;
+  text-align: center;
+  opacity: 0.5;
+}
+
+.tile__body {
+  display: block;
+  padding: 10px 12px 12px;
+}
+
+.tile__title {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tile__meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #6e6b80;
+}
+
+/* Recipe page */
+/* Scaled down, never cropped or stretched (no object-fit on the old tablet). */
+.recipe__cover {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  margin: 0 auto 14px;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.recipe__title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.recipe__cats {
+  margin: 0 0 8px;
+}
+
+.tag {
+  display: inline-block;
+  margin: 0 6px 4px 0;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recipe__description {
+  margin: 0 0 10px;
+  color: #4a475c;
+}
+
+.facts {
+  display: flex;
+  margin: 4px 0 8px;
+}
+
+.facts__item {
+  margin-right: 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.facts__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #6e6b80;
+}
+
+/* Ingredients beside the instructions on wide screens */
+@media (min-width: 900px) {
+  .recipe__columns {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .recipe__ingredients {
+    flex: none;
+    width: 36%;
+    margin-right: 14px;
+  }
+
+  .recipe__steps {
+    flex: 1;
+  }
+}
+
+.ingsection__title {
+  margin: 12px 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.inglist {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.ing {
+  padding: 9px 0;
+  border-top: 1px solid #f0eff7;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ing:first-child {
+  border-top: 0;
+}
+
+.ing__amount {
+  margin-right: 6px;
+  font-weight: 700;
+}
+
+.ing__note {
+  color: #6e6b80;
+}
+
+.ing--done {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+/* Rendered instructions */
+.note {
+  word-wrap: break-word;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.note h1,
+.note h2,
+.note h3 {
+  margin: 1.1em 0 0.4em;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.note p {
+  margin: 0 0 0.9em;
+}
+
+.note ul,
+.note ol {
+  margin: 0 0 0.9em;
+  padding-left: 1.5em;
+}
+
+.note li {
+  margin-bottom: 0.4em;
+}
+
+.note a {
+  color: #2563eb;
+}
+
+.note img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.6em 0;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.note blockquote {
+  margin: 0 0 1em;
+  padding: 2px 0 2px 12px;
+  border-left: 4px solid #d6d6e2;
+  color: #4a475c;
+}
+
+.note table {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 1em;
+  border-collapse: collapse;
+  overflow-x: auto;
+  font-size: 15px;
+}
+
+.note th,
+.note td {
+  padding: 6px 10px;
+  border: 1px solid #d6d6e2;
+  text-align: left;
+}
+
+.preview {
+  min-height: 120px;
+  padding: 10px 12px;
+  border: 1px dashed #d6d6e2;
+  border-radius: 10px;
+}
+
+/* Forms */
+.field {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: #4a475c;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #d6d6e2;
+  border-radius: 10px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  color: #1d1b2e;
+}
+
+.field .input {
+  margin-top: 6px;
+}
+
+textarea.input {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.mdtext {
+  min-height: 260px;
+}
+
+.fielderror {
+  display: block;
+  margin: 4px 0 6px;
+  font-size: 13px;
+  color: #d1434b;
+}
+
+.row {
+  display: flex;
+  margin: 0 -5px;
+}
+
+.row__item {
+  flex: 1;
+  margin: 0 5px 10px;
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+}
+
+.inline__grow {
+  flex: 1;
+}
+
+.btn.inline__btn {
+  flex: none;
+  margin: 0 0 0 8px;
+}
+
+/* Ingredient editor */
+.secedit {
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e8e8f0;
+}
+
+.secedit__head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.secedit__title {
+  flex: 1;
+  font-weight: 700;
+}
+
+.ingedit {
+  margin: 0 0 10px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #f7f7fb;
+}
+
+.ingedit__line {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.ingedit__line:last-child {
+  margin-bottom: 0;
+}
+
+.ingedit__line > * + * {
+  margin-left: 6px;
+}
+
+.ingedit__name,
+.ingedit__unit,
+.ingedit__half {
+  flex: 1;
+  min-width: 0;
+}
+
+.ingedit__qty {
+  flex: none;
+  width: 72px;
+}
+
+.ingedit__dash {
+  flex: none;
+  color: #6e6b80;
+}
+
+.rowtools {
+  flex: none;
+  white-space: nowrap;
+}
+
+.iconbtn {
+  width: 36px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 17px;
+  color: #6e6b80;
+}
+
+/* Instructions editor */
+.mdtools {
+  margin-bottom: 4px;
+}
+
+.mdtools .btn {
+  margin-right: 8px;
+}
+
+.photostrip {
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.photostrip__item {
+  display: inline-block;
+  width: 136px;
+  margin: 0 8px 8px 0;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: #f7f7fb;
+  text-align: center;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.photostrip__item img {
+  display: block;
+  width: 100%;
+  height: 98px;
+  border-radius: 9px 9px 0 0;
+}
+
+.photostrip__item .linkbtn {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px;
+  font-size: 13px;
+}
+
+/* Categories page */
+.catrow {
+  padding: 6px 0;
+  border-top: 1px solid #e8e8f0;
+}
+
+.catrow:first-child {
+  border-top: 0;
+}
+
+.catrow__line {
+  display: flex;
+  align-items: center;
+}
+
+.catrow__name {
+  flex: 1;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d1b2e;
+  text-align: left;
+}
+
+.catrow__count {
+  margin-right: 8px;
+}
+
+/* Import: what the user gave */
+.sourcetext {
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+  font-size: 15px;
+  color: #4a475c;
+}
+
+.card--hint .hint__text {
+  margin: 0 0 4px;
+}
+
+.card--hint .linkbtn {
+  padding-left: 0;
+}
+
+/* Voice memo */
+.recorder .btn {
+  margin-right: 8px;
+}
+
+.recorder__live {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.recorder__dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 6px;
+  background: #d1434b;
+}
+
+.recorder__audio {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+/* Photos picked for an import; background-size instead of object-fit for old browsers */
+.pickedphotos {
+  margin: 0 -4px 6px;
+}
+
+.pickedphotos__item {
+  position: relative;
+  display: inline-block;
+  width: 96px;
+  height: 96px;
+  margin: 0 4px 8px;
+  border-radius: 10px;
+  background-color: #f7f7fb;
+  background-position: center;
+  background-size: cover;
+  vertical-align: top;
+}
+
+.pickedphotos__remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 15px;
+  background: rgba(29, 27, 46, 0.65);
+  font-size: 14px;
+  color: #fff;
+}
+
+/* Unsaved imports */
+.importrow {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 0;
+  border-top: 1px solid #e8e8f0;
+  color: #1d1b2e;
+  text-decoration: none;
+}
+
+.importrow:first-of-type {
+  border-top: 0;
+}
+
+.importrow__label {
+  flex: 1;
+  min-width: 0;
+  margin-right: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: #eef1f5;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a475c;
+}
+
+.badge--failed {
+  background: #fbe9ea;
+  color: #d1434b;
+}
+
+/* Import progress */
+.steps {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.steps__item {
+  padding: 6px 0;
+  font-size: 16px;
+  color: #9a97aa;
+}
+
+.steps__item--done {
+  color: #1d1b2e;
+}
+
+.steps__item--now {
+  font-weight: 700;
+}
+
+.steps__mark {
+  display: inline-block;
+  width: 26px;
+  font-weight: 700;
+}
+
+/* Settings */
+.swatches {
+  display: flex;
+  margin-top: 8px;
+}
+
+.swatch {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  border: 3px solid transparent;
+  border-radius: 20px;
+}
